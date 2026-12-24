@@ -342,11 +342,11 @@ const picture=async(c,link)=>{
   x.drawImage(front,0,0);
   x.fillStyle='#fff';x.textAlign='left';
   const L=q?['Bấm link hoặc','quét mã trên tem','để mở quà']:['Bấm link gửi kèm','để mở quà'];
-  x.font='700 54px Grandstander,sans-serif';L.forEach((s,i)=>x.fillText(s,150,(q?1050:1090)+i*66));
-  const X=q?656:716,Y=q?926:976,Z=q?290:210;
+  x.font='700 54px Grandstander,sans-serif';L.forEach((s,i)=>x.fillText(s,130,(q?1050:1090)+i*66));
+  const X=q?640:716,Y=q?912:976,Z=q?310:210;
   x.fillStyle='#fff';x.fillRect(X,Y,Z,Z);x.fillStyle='#17785f';
   const hole=Math.round(Z/29);for(let i=0;i<=hole;i++){const o=i*Z/hole;for(const [a,b] of [[X+o,Y],[X+o,Y+Z],[X,Y+o],[X+Z,Y+o]]){x.beginPath();x.arc(a,b,8,0,7);x.fill()}}
-  if(q){const m=q.getModuleCount(),s=Math.floor((Z-52)/m),o=(Z-s*m)/2;x.fillStyle='#3a0a16';for(let r=0;r<m;r++)for(let c=0;c<m;c++)if(q.isDark(r,c))x.fillRect(Math.round(X+o)+c*s,Math.round(Y+o)+r*s,s,s)}
+  if(q){const m=q.getModuleCount(),s=Math.floor((Z-34)/m),o=(Z-s*m)/2;x.fillStyle='#3a0a16';for(let r=0;r<m;r++)for(let c=0;c<m;c++)if(q.isDark(r,c))x.fillRect(Math.round(X+o)+c*s,Math.round(Y+o)+r*s,s,s)}
   else x.drawImage(await toImg(`<svg ${NS} width="150" height="150" viewBox="-20 -20 40 40"><path d="M0-19 5.500-7 18-6 8.500 3 11.500 16 0 9-11.500 16-8.500 3-18-6-5.500-7z" fill="#e02b43"/></svg>`),X+30,Y+30);
   return new Promise((ok,no)=>k.toBlob(b=>b?ok(b):no(),'image/png'))};
 

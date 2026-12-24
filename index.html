@@ -409,6 +409,8 @@ $('f').onsubmit=e=>{e.preventDefault();
 $('make').onclick=()=>go('tao-thiep');
 $('back').onclick=()=>go('thiep');
 addEventListener('hashchange',route);
+// Trình duyệt giữ trang cũ khi bấm Quay lại: gói lại hộp quà như lần đầu
+addEventListener('pageshow',e=>{if(e.persisted)route()});
 const start=d=>{
   try{const o=d&&d.rows?d:JSON.parse(localStorage.getItem(K));if(o&&Array.isArray(o.rows))S={...S,...o,rows:o.rows.filter(r=>T[r.t])}}catch{}
   for(const k of ['names','theme','sender'])$(k).value=S[k];
